@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevistas de retiro 2026 · Viajero Hostels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --teal:#1F6F78; --teald:#134E4A; --coral:#E8763A; --corald:#C95A22;
+  --ink:#1B2A2B; --muted:#62767A; --line:#E4E9E7;
+  --paper:#F6F3EE; --card:#FFFFFF;
+  --green:#2E7D32; --amber:#D98A14; --red:#C0392B;
+  --shadow:0 1px 2px rgba(19,78,74,.05),0 8px 24px rgba(19,78,74,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.eyebrow{font:600 11px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+
+/* header */
+header{background:linear-gradient(160deg,var(--teald),var(--teal));color:#fff;padding:30px 0 26px}
+header .eyebrow{color:#9FD9DC}
+header h1{font:700 30px/1.08 Fraunces;margin:8px 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:#CFE7E8;font-size:14.5px;max-width:640px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#EAF6F6;font:500 12px/1 Inter;padding:6px 11px;border-radius:999px}
+
+/* hero thesis */
+.hero{margin:-20px 0 26px}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.05fr 1.25fr;gap:8px;overflow:hidden}
+.hero-text{padding:26px 26px 22px;border-right:1px solid var(--line)}
+.hero-text h2{font:600 27px/1.12 Fraunces;margin:10px 0 10px;letter-spacing:-.01em}
+.hero-text h2 em{font-style:italic;color:var(--coral)}
+.hero-text p{margin:0;color:var(--muted);font-size:14px}
+.hero-chart{padding:18px 22px 14px;min-height:240px}
+.legend{display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 30px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.kpi .num{font:600 30px/1 Fraunces;letter-spacing:-.02em}
+.kpi.alert .num{color:var(--coral)} .kpi.good .num{color:var(--teal)}
+.kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:7px}
+
+/* sections */
+.section-h{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}
+.section-h h3{font:600 19px/1.1 Fraunces;margin:0}
+.section-h .note{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 14px}
+.panel h4{margin:0 0 2px;font:600 15px/1.2 Inter}
+.panel .sub{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.chartbox{position:relative;height:230px}
+.chartbox.tall{height:260px}
+.span2{grid-column:1 / -1}
+
+/* frente cards */
+.frentes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);border-top:4px solid var(--line)}
+.fcard.cri{border-top-color:var(--red)} .fcard.att{border-top-color:var(--amber)} .fcard.ok{border-top-color:var(--green)}
+.fcard .st{font:700 10.5px/1 Inter;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:4px 8px;border-radius:6px;margin-bottom:9px}
+.fcard.cri .st{background:#FBE9E7;color:var(--red)} .fcard.att .st{background:#FCF3E2;color:var(--amber)} .fcard.ok .st{background:#E8F3E9;color:var(--green)}
+.fcard h5{margin:0 0 7px;font:600 14.5px/1.25 Inter}
+.fcard p{margin:0;font-size:12.5px;color:var(--muted)}
+.fcard b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);margin-top:18px;padding:22px 0 40px;color:var(--muted);font-size:12px}
+footer b{color:var(--ink)}
+
+@media(max-width:860px){
+  .hero-card{grid-template-columns:1fr} .hero-text{border-right:none;border-bottom:1px solid var(--line)}
+  .kpis{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr}
+  .frentes{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.frentes{grid-template-columns:1fr} header h1{font-size:25px}}
+
+.reveal{opacity:0;transform:translateY(10px);animation:up .5s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap reveal">
+    <div class="eyebrow">People Analytics · Viajero Hostels</div>
+    <h1>Entrevistas de retiro 2026</h1>
+    <p>Qué nos dicen las salidas del equipo sobre por qué se van las personas — y qué las habría retenido.</p>
+    <div class="tags">
+      <span class="tag">72 respuestas</span>
+      <span class="tag">Febrero – junio 2026</span>
+      <span class="tag">Operaciones hostel · ~90%</span>
+      <span class="tag">Datos anonimizados</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO THESIS -->
+  <section class="hero reveal">
+    <div class="hero-card">
+      <div class="hero-text">
+        <div class="eyebrow">Hallazgo central</div>
+        <h2>El liderazgo retiene <em>más que el salario</em>.</h2>
+        <p>El mejor trato y liderazgo es el cambio que más colaboradores señalan como aquello que los habría hecho quedarse — por encima del salario, tanto en la muestra completa como al aislar las salidas voluntarias.</p>
+        <div class="legend">
+          <span><i class="dot" style="background:#AEB9BA"></i>Todas (72)</span>
+          <span><i class="dot" style="background:var(--teal)"></i>Voluntarias (52)</span>
+        </div>
+      </div>
+      <div class="hero-chart"><div class="chartbox tall"><canvas id="hero"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="kpis">
+    <div class="kpi alert reveal"><div class="num">46%</div><div class="lbl">Pide <b>mejor liderazgo</b> como lo que lo habría retenido (#1)</div></div>
+    <div class="kpi alert reveal"><div class="num">33%</div><div class="lbl">Señala al <b>jefe/supervisor</b> como motivo de salida (#1)</div></div>
+    <div class="kpi alert reveal"><div class="num">39%</div><div class="lbl">Se sintió <b>siempre apoyado por su jefe</b> (vs 65% por compañeros)</div></div>
+    <div class="kpi good reveal"><div class="num">68%</div><div class="lbl"><b>Recomendaría Viajero</b> aun habiéndose ido</div></div>
+    <div class="kpi reveal"><div class="num">72%</div><div class="lbl">De las salidas fueron <b>voluntarias</b> (28% involuntarias)</div></div>
+  </section>
+
+  <!-- CHART GRID -->
+  <div class="section-h"><h3>Lectura detallada</h3><span class="note">% de menciones sobre el total de respuestas</span></div>
+  <div class="grid">
+    <div class="panel reveal">
+      <h4>¿Qué te habría retenido?</h4>
+      <p class="sub">Pregunta 11 · % de menciones (todas las respuestas)</p>
+      <div class="chartbox"><canvas id="drivers"></canvas></div>
+    </div>
+    <div class="panel reveal">
+      <h4>Motivos de salida</h4>
+      <p class="sub">Pregunta 1 · % de menciones (excluye fin de contrato)</p>
+      <div class="chartbox"><canvas id="motivos"></canvas></div>
+    </div>
+    <div class="panel reveal">
+      <h4>Señales de las preguntas de escala</h4>
+      <p class="sub"><span style="color:var(--teal)">Teal = saludable</span> · <span style="color:var(--coral)">coral = alerta</span></p>
+      <div class="chartbox tall"><canvas id="escala"></canvas></div>
+    </div>
+    <div class="panel reveal">
+      <h4>Temas recurrentes en comentarios</h4>
+      <p class="sub">N.º de respuestas que lo mencionan (anonimizado)</p>
+      <div class="chartbox tall"><canvas id="temas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- CONCLUSIONS (solo encuesta de retiro) -->
+  <div class="section-h"><h3>Conclusiones de la encuesta</h3><span class="note">lo que más destacan las salidas de 2026</span></div>
+  <div class="frentes">
+    <div class="fcard cri reveal"><div class="st">Señal principal</div><h5>Liderazgo y trato</h5><p>Motivo de salida <b>#1 (33%)</b> y lo que más colaboradores habrían querido para quedarse <b>(46%)</b>. Solo <b>39%</b> se sintió siempre apoyado por su jefe; los compañeros (65%) no son el problema.</p></div>
+    <div class="fcard att reveal"><div class="st">A revisar</div><h5>Salario y pagos</h5><p>Inconformidad con pagos en <b>19%</b> (30% en voluntarias). Aparecen dominicales, festivos y recargos. Los beneficios casi no se mencionan como razón para quedarse.</p></div>
+    <div class="fcard att reveal"><div class="st">A revisar</div><h5>Desarrollo y condiciones</h5><p><b>44%</b> no vio oportunidades de desarrollo y <b>39%</b> no recibió elementos de seguridad para su cargo.</p></div>
+    <div class="fcard ok reveal"><div class="st">Fortaleza</div><h5>Lo que sí funciona</h5><p><b>65%</b> se sintió siempre apoyado por sus compañeros, <b>74%</b> califica su experiencia como buena/excelente y <b>68%</b> recomendaría Viajero aun habiéndose ido.</p></div>
+  </div>
+
+  <footer>
+    <p><b>Notas.</b> Datos anonimizados (sin nombres ni identificación). Los comentarios verbatim se excluyen por privacidad, ya que mencionan personas. Cerca del <b>28%</b> de las salidas parecen involuntarias (clasificación heurística a partir del motivo y los comentarios), por lo que las cifras son <b>direccionales</b>, no estadísticamente representativas. Fuente: encuesta de retiro Viajero Hostels, febrero–junio 2026 (N=72).</p>
+  </footer>
+</div>
+
+<script>
+const C={teal:'#1F6F78',teald:'#134E4A',coral:'#E8763A',grey:'#AEB9BA',ink:'#1B2A2B',muted:'#62767A',line:'#E4E9E7'};
+Chart.defaults.font.family="Inter, system-ui, sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.color=C.muted;
+const noGrid={grid:{display:false},border:{display:false}};
+const dataLabel={afterDatasetsDraw(ch){const{ctx}=ch;ch.data.datasets.forEach((ds,di)=>{const sfx=ds.suffix??'%';ch.getDatasetMeta(di).data.forEach((el,i)=>{const v=ds.data[i];if(v==null)return;ctx.save();ctx.fillStyle=C.ink;ctx.font='700 12px Inter';ctx.textBaseline='middle';if(ch.config.options.indexAxis==='y'){ctx.textAlign='left';ctx.fillText(v+sfx,el.x+6,el.y);}else{ctx.textAlign='center';ctx.fillText(v+sfx,el.x,el.y-8);}ctx.restore();});});}};
+
+function hbar(id,labels,data,colors,max,unit='%'){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets:[{data,suffix:unit,backgroundColor:colors,borderRadius:6,barThickness:'flex',maxBarThickness:26}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:38}},
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+unit}}},
+  scales:{x:{grid:{color:C.line,drawTicks:false},border:{display:false},beginAtZero:true,max,ticks:{callback:v=>v+unit}},y:{...noGrid,ticks:{font:{size:12}}}}},plugins:[dataLabel]});
+}
+
+// hero grouped
+new Chart(document.getElementById('hero'),{type:'bar',
+  data:{labels:['Mejor trato / liderazgo','Mejor salario / beneficios'],
+    datasets:[{label:'Todas',data:[46,29],backgroundColor:C.grey,borderRadius:6,maxBarThickness:46},
+              {label:'Voluntarias',data:[48,37],backgroundColor:C.teal,borderRadius:6,maxBarThickness:46}]},
+  options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw+'%'}}},
+    scales:{x:{...noGrid,ticks:{font:{weight:'600'}}},y:{grid:{color:C.line,drawTicks:false},border:{display:false},beginAtZero:true,max:60,ticks:{callback:v=>v+'%'}}}},plugins:[dataLabel]});
+
+// drivers
+hbar('drivers',
+  ['Trato / liderazgo','Ambiente','Capacitación / crecimiento','Salario / beneficios','Horario / descansos','Dotación / herramientas'],
+  [46,35,31,29,19,19],
+  [C.coral,C.teal,C.teal,C.teal,C.teal,C.teal],60);
+
+// motivos
+hbar('motivos',
+  ['Jefe / supervisor','Ambiente / compañeros','Inconformidad con pagos','Oferta externa','Horarios / carga','Motivos personales','No vio crecimiento','Condiciones / herramientas'],
+  [33,21,19,12,12,12,8,8],
+  [C.coral,C.teal,C.teal,C.teal,C.teal,C.grey,C.teal,C.teal],40);
+
+// escala (teal=good, coral=alert)
+hbar('escala',
+  ['Apoyo del jefe: «Siempre»','Apoyo de compañeros: «Siempre»','Comunicación clara: «Sí»','Sin desarrollo: «No»','Sin elementos de seguridad: «No»','Recomendaría Viajero: «Sí»'],
+  [39,65,29,44,39,68],
+  [C.coral,C.teal,C.coral,C.coral,C.coral,C.teal],80);
+
+// temas (counts, not %)
+hbar('temas',
+  ['Liderazgo / trato','Ambiente / compañeros','Horarios / desconexión','Compensación / pagos','Crecimiento / desarrollo','Condiciones / dotación'],
+  [32,21,17,17,14,11],
+  [C.coral,C.teal,C.teal,C.teal,C.teal,C.teal],40,'');
+</script>
+</body>
+</html>
